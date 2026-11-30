@@ -36,12 +36,12 @@
 
 /* Backgrounds */
 .kris-bg {
-    background-image: url('https://i.ibb.co/hyPLLVN/gdfgdfgbkjkbjk.png');
+    background-image: url('assets/img/bg-main.png'), url('https://i.ibb.co/hyPLLVN/gdfgdfgbkjkbjk.png');
     background-repeat: repeat;
 }
 
 .space-bg {
-    background-image: url('https://i.ibb.co/Z1m2YXJ/lh.jpg');
+    background-image: url('assets/img/bg-space.jpg'), url('https://i.ibb.co/Z1m2YXJ/lh.jpg');
     background-repeat: repeat;
 }
 
@@ -325,4 +325,11 @@ iframe {
 
 .popup.hidden {
     display: none;
+}
+
+
+/* ═══ KrisOS cursor (added) — pixel arrow everywhere ═══ */
+*, *::before, *::after {
+  cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAcCAYAAABsxO8nAAAAs0lEQVR42sWVXQ7DIAyD7YobkfufAM7kPUxMbYGN3w6JB1Bk/CUECECSiMlBAEqLGcEDi4YDgBDC2x6pUWcXR5Ig6SP4F7Si0IirqqMk1iq4F20k+U2OWjCfQevB7HZUw1zbayOu7r3ZLBRjzPbOzf48mpl9Q+VRwyCJGGOGJIn3ua9q6XQzgySmqoQQLpUqvaCulIfpp3b7d0RS6c5470Eyi3e9GKWLuRYtVeNn4KnbSxQvRd6Ihmi3GRcAAAAASUVORK5CYII=") 0 0, auto !important;
+  cursor: image-set(url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAcCAYAAABsxO8nAAAAs0lEQVR42sWVXQ7DIAyD7YobkfufAM7kPUxMbYGN3w6JB1Bk/CUECECSiMlBAEqLGcEDi4YDgBDC2x6pUWcXR5Ig6SP4F7Si0IirqqMk1iq4F20k+U2OWjCfQevB7HZUw1zbayOu7r3ZLBRjzPbOzf48mpl9Q+VRwyCJGGOGJIn3ua9q6XQzgySmqoQQLpUqvaCulIfpp3b7d0RS6c5470Eyi3e9GKWLuRYtVeNn4KnbSxQvRd6Ihmi3GRcAAAAASUVORK5CYII=") 1x, url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAA5CAYAAABeSIndAAAAzklEQVR42u3Z0QnDMAwEUKl0I3v/CeyZ3J9Cj4JR1EpRaO/+AsGEPM5WiIrIkmfWWirFucnFcrkHUiTDVPGRzModL8YYL0vVkvaRzEX21rISPpJ9TFbFR7IQsjP5SBZOls1HslSyDD6SnUYWxUeyErJv+EhWTublI1kJ2ZzTvGf32U6yErLeu7d9bFksGbYGObAprTWTgxNjKtmOCQlwQ0M+TowlZDumv3tDv/vzZdc43DBV1VyfZGbLsht0ZHokmasceO6ELQqN8zaXZFYer4yElQoQ1d0AAAAASUVORK5CYII=") 2x) 0 0, auto !important;
 }
