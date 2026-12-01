@@ -244,32 +244,7 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 .cd-player.shaded .cd-body,
 .cd-player.shaded .cd-status { display: none; }
 
-/* ── CD player: full screen ── */
-.popup.maximized {
-  left: 0 !important; top: 0 !important; right: 0 !important; bottom: 40px !important;
-  width: auto !important; height: auto !important; max-width: none !important; transform: none !important;
-}
-#popup-cd.maximized:not(.hidden):not(.minimized) { display: flex; flex-direction: column; }
-#popup-cd.maximized .cd-header { cursor: default; }
-#popup-cd.maximized .cd-body {
-  flex: 1; min-height: 0;
-  --big: min(54vh, 40vw);
-  grid-template-columns: var(--big) minmax(0, 1fr);
-  align-items: center; justify-content: center;
-  gap: clamp(20px, 4vw, 64px); padding: 3vh 5vw;
-}
-#popup-cd.maximized .cd-cover { width: var(--big); height: var(--big); }
-#popup-cd.maximized .cd-controls { height: var(--big); gap: 2vh; max-width: 900px; }
-#popup-cd.maximized .cd-row label { font-size: clamp(10px, 1.6vh, 15px); }
-#popup-cd.maximized .cd-row { grid-template-columns: clamp(62px, 9vw, 110px) 1fr; }
-#popup-cd.maximized select { font-size: clamp(10px, 1.7vh, 16px); padding: 1.4vh 30px 1.4vh 10px; }
-#popup-cd.maximized .cd-btn { height: clamp(34px, 8vh, 70px); }
-#popup-cd.maximized .cd-btn svg { width: clamp(18px, 3.4vh, 30px); height: auto; }
-#popup-cd.maximized .cd-status { font-size: clamp(8px, 1.5vh, 13px); padding: 1vh 12px; }
-.cd-winbtn svg { display: block; fill: #000; }
-@media (max-width: 768px) { #cd-max { display: none; } }
-
-/* Win98 scrollbar (Chrome / Safari) */
+/* ── Mobile: windows stack under the icons instead of floating ── */
 @media (max-width: 768px) {
   .social-links.desktop-grid {
     position: static;
@@ -522,6 +497,16 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 .wmp-vol { flex: 1; max-width: 90px; margin-left: auto; }
 @media (max-width: 768px) { .taskbar-tasks { display: none; } }
 
+/* ── Maximized window (MusicArchive): fills the screen above the taskbar ── */
+.popup.maximized {
+  left: 0 !important; top: 0 !important; right: 0 !important; bottom: 40px !important;
+  width: auto !important; height: auto !important; max-width: none !important; transform: none !important;
+}
+.popup.maximized .popup-header { cursor: default; }
+.popup.maximized .nb-grip { visibility: hidden; }
+.cd-winbtn svg { display: block; fill: #000; }
+@media (max-width: 768px) { #nb-max { display: none; } }
+
 /* Win98 scrollbar (Chrome / Safari) */
 .nb-view::-webkit-scrollbar { width: 17px; height: 17px; }
 .nb-view::-webkit-scrollbar-track {
@@ -737,7 +722,7 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
     <span class="popup-title"><img class="cd-title-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTQiIGZpbGw9IiNjOWQyZGMiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTYgMmExNCAxNCAwIDAgMSAxNCAxNEgxNnoiIGZpbGw9IiM5YmQzYzQiIG9wYWNpdHk9Ii43Ii8+PHBhdGggZD0iTTE2IDMwQTE0IDE0IDAgMCAxIDIgMTZoMTR6IiBmaWxsPSIjZTZhOGQwIiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjUiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxLjgiIGZpbGw9IiM4ODgiLz48L3N2Zz4K" alt="">CD Player</span>
     <span class="cd-winbtns">
       <button class="cd-winbtn" id="cd-min" type="button" title="Minimize" aria-label="Minimize">_</button>
-      <button class="cd-winbtn" id="cd-max" type="button" title="Maximize" aria-label="Maximize"><svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M.5.5h9v8h-9z" fill="none" stroke="#000"/><path d="M0 0h10v2H0z"/></svg></button>
+      <button class="cd-winbtn" type="button" disabled aria-label="Maximize">&#9633;</button>
       <button class="cd-winbtn" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-cd')">&#10005;</button>
     </span>
   </div>
@@ -766,7 +751,7 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
     <span class="popup-title"><svg class="cd-title-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h5l1.5 1.5h6.5v8.5h-13z" fill="#f2d36b" stroke="#6b5200"/><path d="M2 6.5h12" stroke="#fff3b0"/></svg>User/Kris102/MusicArchive</span>
     <span class="cd-winbtns">
       <button class="cd-winbtn" id="nb-min" type="button" title="Minimize" aria-label="Minimize">_</button>
-      <button class="cd-winbtn" type="button" disabled aria-label="Maximize">&#9633;</button>
+      <button class="cd-winbtn" id="nb-max" type="button" title="Maximize" aria-label="Maximize"><svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M.5.5h9v8h-9z" fill="none" stroke="#000"/><path d="M0 0h10v2H0z"/></svg></button>
       <button class="cd-winbtn" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-music')">&#10005;</button>
     </span>
   </div>
@@ -1126,8 +1111,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (win._wmpReset) win._wmpReset();                        // drops the iframe = stops audio
     const sc = win.querySelector('iframe:not(.yt-facade iframe)');
     if (sc) sc.src = sc.src;                                   // reload SoundCloud to stop it
-    if (targetId === 'popup-cd' && window.krisCD) { window.krisCD.pause(); window.krisCD.restore(); }
-    if (targetId === 'popup-music') musicHash(false);
+    if (targetId === 'popup-cd' && window.krisCD) window.krisCD.pause();
+    if (targetId === 'popup-music') { musicHash(false); if (window.krisMusicRestore) window.krisMusicRestore(); }
   };
 
   document.querySelectorAll('[data-open]').forEach(function (a) {
@@ -1315,28 +1300,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // minimize = roll the window up to its title bar
   $('cd-min').addEventListener('click', function () { window.minimizePopup('popup-cd'); });
 
-  /* full screen / restore */
-  const maxBtn = $('cd-max');
-  const ICON_MAX = '<svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M.5.5h9v8h-9z" fill="none" stroke="#000"/><path d="M0 0h10v2H0z"/></svg>';
-  const ICON_RESTORE = '<svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M3 .5h6.5v5H8" fill="none" stroke="#000"/><path d="M3 0h7v1.5H3z"/><path d="M.5 3h6v5.5h-6z" fill="#c0c0c0" stroke="#000"/><path d="M0 2.5h7V4H0z"/></svg>';
-  function setMax(on) {
-    player.classList.toggle('maximized', on);
-    maxBtn.innerHTML = on ? ICON_RESTORE : ICON_MAX;
-    maxBtn.title = on ? 'Restore' : 'Maximize';
-    maxBtn.setAttribute('aria-label', maxBtn.title);
-  }
-  maxBtn.addEventListener('click', function () { setMax(!player.classList.contains('maximized')); });
-  player.querySelector('.cd-header').addEventListener('dblclick', function (e) {
-    if (!e.target.closest('button')) setMax(!player.classList.contains('maximized'));
-  });
-  // a full-screen window can't be dragged (runs before the drag handler on the title bar)
-  player.addEventListener('mousedown', function (e) {
-    if (player.classList.contains('maximized') && e.target.closest('.popup-header')) e.stopImmediatePropagation();
-  }, true);
-
   window.krisCD = {
     pause: function () { audio.pause(); },
-    restore: function () { setMax(false); },
     playTrack: function (t) {
       const artist = t.artist || 'Toshin';
       if (artistSel.value !== artist) { artistSel.value = artist; showTracksFor(artist); }
@@ -1377,6 +1342,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     $('nb-min').addEventListener('click', function () { window.minimizePopup('popup-music'); });
     $('nb-count').textContent = tracks.length + ' object(s)';
+
+    /* maximize / restore */
+    const nbWin = $('popup-music'), nbMax = $('nb-max');
+    const ICON_MAX = '<svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M.5.5h9v8h-9z" fill="none" stroke="#000"/><path d="M0 0h10v2H0z"/></svg>';
+    const ICON_RESTORE = '<svg width="10" height="9" viewBox="0 0 10 9" aria-hidden="true"><path d="M3 .5h6.5v5H8" fill="none" stroke="#000"/><path d="M3 0h7v1.5H3z"/><path d="M.5 3h6v5.5h-6z" fill="#c0c0c0" stroke="#000"/><path d="M0 2.5h7V4H0z"/></svg>';
+    function setNbMax(on) {
+      nbWin.classList.toggle('maximized', on);
+      nbMax.innerHTML = on ? ICON_RESTORE : ICON_MAX;
+      nbMax.title = on ? 'Restore' : 'Maximize';
+      nbMax.setAttribute('aria-label', nbMax.title);
+    }
+    nbMax.addEventListener('click', function () { setNbMax(!nbWin.classList.contains('maximized')); });
+    nbWin.querySelector('.popup-header').addEventListener('dblclick', function (e) {
+      if (!e.target.closest('button')) setNbMax(!nbWin.classList.contains('maximized'));
+    });
+    // a maximized window can't be dragged (runs before the drag handler on the title bar)
+    nbWin.addEventListener('mousedown', function (e) {
+      if (nbWin.classList.contains('maximized') && e.target.closest('.popup-header')) e.stopImmediatePropagation();
+    }, true);
+    window.krisMusicRestore = function () { setNbMax(false); };
 
     /* resize from the bottom-right grip */
     const mw = $('popup-music'), grip = $('nb-grip');
