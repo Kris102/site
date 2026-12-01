@@ -16,6 +16,7 @@
     <!-- Fonts & Styles -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index_style.css?v=2">
     <!-- new: desktop layout, CD player, video windows -->
     <style>
@@ -191,6 +192,7 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
   cursor: pointer;
 }
 .cd-player select:disabled { color: #808080; cursor: default; }
+.cd-player #cd-artist { color: #000; }
 .cd-player select:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
 
 /* seek slider */
@@ -264,6 +266,9 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
     z-index: auto !important;
   }
   .nb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #popup-music { height: auto !important; }
+  .nb-view { height: 60vh; flex: none; }
+  .nb-grip { display: none; }
   .ie-vids { flex-wrap: wrap; }
   .cd-body { grid-template-columns: 96px 1fr; gap: 8px; }
   .cd-cover { width: 96px !important; height: 96px !important; }
@@ -278,7 +283,8 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 
 /* ── Music archive: explorer-style file view ── */
 .taskbar-icon.music-icon img { width: auto; height: 30px; }
-#popup-music { width: clamp(560px, 70vw, 940px); }
+#popup-music { width: clamp(560px, 70vw, 940px); height: min(78vh, 640px); min-width: 340px; min-height: 240px; flex-direction: column; }
+#popup-music:not(.hidden):not(.minimized) { display: flex; }
 .nb-menu {
   display: flex; gap: 12px;
   padding: 2px 8px 3px;
@@ -286,18 +292,20 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 }
 .nb-menu span { padding: 1px 4px; }
 .nb-body {
-  margin: 0 3px 3px;
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  margin: 0 3px 0;
   border: 2px solid; border-color: #808080 #fff #fff #808080;
 }
 .nb-view {
-  height: min(66vh, 560px);
+  flex: 1; min-height: 0;
   overflow-y: auto; overflow-x: hidden;
   background: #3f7ad8 url("assets/music-bg.jpg") center / cover no-repeat;
   scrollbar-color: #C0C0C0 #E4E4E4;
 }
 .nb-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* 4 per row at the default size; fewer when the window is made narrower */
+  grid-template-columns: repeat(auto-fill, minmax(max(130px, calc((100% - 54px) / 4)), 1fr));
   gap: 18px;
   padding: 20px 22px 26px;
 }
@@ -328,6 +336,17 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
   margin: 0; padding: 14px;
   background: #fff; color: #000;
   font: 13px/1.5 Arial, sans-serif; text-align: left;
+}
+.nb-status {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 0 3px 3px; padding: 2px 2px 2px 8px; min-height: 18px;
+  font: 12px Arial, sans-serif; color: #000;
+}
+.nb-grip {
+  width: 16px; height: 16px; flex: none; touch-action: none;
+  cursor: nwse-resize !important;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, #808080 3px 4px, #fff 4px 5px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 .win98.shaded .nb-menu, .win98.shaded .nb-body, .win98.shaded .ie-body { display: none; }
 
@@ -428,7 +447,7 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 .desktop-grid .link-item a:hover p, .desktop-grid .link-item a:focus-visible p { background: #000080; text-shadow: none; outline: 1px dotted #ff0; }
 .desktop-grid { column-gap: calc(var(--icon) * .05); }
 .desktop-grid .link-item { width: calc(var(--icon) * 1.35); }
-.desktop-grid .link-item p { font-size: 11px; }
+.desktop-grid .link-item p { font: 10px/1.35 'Silkscreen', 'Press Start 2P', monospace; letter-spacing: 0; text-transform: none; }
 
 /* ═══ Windows Media Player (XP "Luna") ═══ */
 :root { --win: clamp(260px, 40vh, 380px); }
@@ -443,19 +462,6 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 }
 .wmp-logo { width: 16px; height: 16px; flex: none; }
 .popup.wmp .popup-title { flex: 1; font: 700 12px Tahoma, Verdana, sans-serif; color: #fff; text-shadow: 1px 1px 0 #0a1f6b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wmp-winbtns { display: flex; gap: 2px; }
-.wmp-wb {
-  position: relative; width: 21px; height: 21px; padding: 0; border: 1px solid #fff; border-radius: 3px;
-  background: radial-gradient(circle at 30% 25%, #6ea2ff, #2a63e0 70%);
-}
-.wmp-wb.wmp-close { background: radial-gradient(circle at 30% 25%, #f59a7c, #d4401b 70%); }
-.wmp-wb:disabled { opacity: .85; }
-.wmp-wb:hover:not(:disabled) { filter: brightness(1.18); }
-.wmp-wb i { position: absolute; inset: 0; }
-.wmp-min i::after { content: ""; position: absolute; left: 5px; bottom: 5px; width: 8px; height: 3px; background: #fff; }
-.wmp-max i::after { content: ""; position: absolute; left: 5px; top: 5px; width: 8px; height: 7px; border: 1px solid #fff; border-top-width: 3px; box-sizing: border-box; }
-.wmp-close i::before, .wmp-close i::after { content: ""; position: absolute; left: 9px; top: 4px; width: 2px; height: 11px; background: #fff; transform: rotate(45deg); }
-.wmp-close i::after { transform: rotate(-45deg); }
 .wmp-menu { display: flex; gap: 10px; padding: 2px 6px; font-size: 11px; background: #ece9d8; border-bottom: 1px solid #aca899; }
 .wmp-menu span::first-letter { text-decoration: underline; }
 .wmp-screen { background: #000; }
@@ -678,10 +684,10 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
   <div class="popup-header wmp-header">
     <svg class="wmp-logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1f5fd0" stroke="#0a2c85"/><circle cx="8" cy="8" r="4.2" fill="#ff9a1f"/><path d="M6.5 5.5v5l4-2.5z" fill="#fff"/></svg>
     <span class="popup-title">Windows Media Player</span>
-    <span class="wmp-winbtns">
-      <button class="wmp-wb wmp-min" type="button" title="Minimize" aria-label="Minimize"><i></i></button>
-      <button class="wmp-wb wmp-max" type="button" disabled aria-label="Maximize"><i></i></button>
-      <button class="wmp-wb wmp-close" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-video-left')"><i></i></button>
+    <span class="cd-winbtns">
+      <button class="cd-winbtn wmp-min" type="button" title="Minimize" aria-label="Minimize">_</button>
+      <button class="cd-winbtn" type="button" disabled aria-label="Maximize">&#9633;</button>
+      <button class="cd-winbtn wmp-close" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-video-left')">&#10005;</button>
     </span>
   </div>
   <div class="wmp-menu"><span>File</span><span>View</span><span>Play</span><span>Tools</span><span>Help</span></div>
@@ -743,6 +749,7 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
   <div class="nb-body">
     <div class="nb-view"><div id="nb-grid" class="nb-grid"></div></div>
   </div>
+  <div class="nb-status"><span id="nb-count"></span><span class="nb-grip" id="nb-grip" title="Drag to resize"></span></div>
 </div>
 
 <!-- ░░ WINDOW: Internet Explorer (tabs for Instagram / Pinterest / YouTube) ░░ -->
@@ -798,12 +805,16 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
 </div>
 
 <!-- ░░ WINDOW: SoundCloud (kept from the old layout; hidden until opened from Start) ░░ -->
-<div id="popup-sc-center" class="popup hidden" data-unplaced data-title="SoundCloud">
-  <div class="popup-header">
+<div id="popup-sc-center" class="popup win98 hidden" data-unplaced data-title="SoundCloud">
+  <div class="popup-header cd-header">
     <span class="popup-title">SoundCloud</span>
-    <button class="close-button" onclick="closePopup('popup-sc-center')">X</button>
+    <span class="cd-winbtns">
+      <button class="cd-winbtn" type="button" title="Minimize" aria-label="Minimize" onclick="minimizePopup('popup-sc-center')">_</button>
+      <button class="cd-winbtn" type="button" disabled aria-label="Maximize">&#9633;</button>
+      <button class="cd-winbtn" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-sc-center')">&#10005;</button>
+    </span>
   </div>
-  <iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay"
+  <iframe class="sc-frame" width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay"
           src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2187019241&color=%238ca09c&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
   <div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;">
     <a href="https://soundcloud.com/user-808808879" title="Toshin" target="_blank" style="color: #cccccc; text-decoration: none;">Toshin</a> ·
@@ -816,10 +827,10 @@ body { min-height: 100vh; padding-bottom: 60px; box-sizing: border-box; }
   <div class="popup-header wmp-header">
     <svg class="wmp-logo" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#1f5fd0" stroke="#0a2c85"/><circle cx="8" cy="8" r="4.2" fill="#ff9a1f"/><path d="M6.5 5.5v5l4-2.5z" fill="#fff"/></svg>
     <span class="popup-title">Windows Media Player</span>
-    <span class="wmp-winbtns">
-      <button class="wmp-wb wmp-min" type="button" title="Minimize" aria-label="Minimize"><i></i></button>
-      <button class="wmp-wb wmp-max" type="button" disabled aria-label="Maximize"><i></i></button>
-      <button class="wmp-wb wmp-close" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-video')"><i></i></button>
+    <span class="cd-winbtns">
+      <button class="cd-winbtn wmp-min" type="button" title="Minimize" aria-label="Minimize">_</button>
+      <button class="cd-winbtn" type="button" disabled aria-label="Maximize">&#9633;</button>
+      <button class="cd-winbtn wmp-close" type="button" title="Close" aria-label="Close" onclick="closePopup('popup-video')">&#10005;</button>
     </span>
   </div>
   <div class="wmp-menu"><span>File</span><span>View</span><span>Play</span><span>Tools</span><span>Help</span></div>
@@ -1066,11 +1077,19 @@ document.addEventListener('DOMContentLoaded', () => {
       // was hidden when the page loaded, so centre it the first time
       const r = win.getBoundingClientRect();
       win.style.left = Math.max(0, (window.innerWidth - r.width) / 2) + 'px';
-      win.style.top = Math.max(10, (window.innerHeight - 40 - r.height) / 2) + 'px';
+      win.style.top = Math.max(10, id === 'popup-cd'
+        ? window.innerHeight - 40 - r.height - 24            // CD player: bottom centre
+        : (window.innerHeight - 40 - r.height) / 2) + 'px';
       win.removeAttribute('data-unplaced');
     }
     bringToFront(win);
+    if (id === 'popup-music') musicHash(true);
   };
+
+  /* ── Shareable link: the address bar shows #music while the archive is open ── */
+  function musicHash(on) {
+    try { history.replaceState(null, '', on ? '#music' : location.pathname + location.search); } catch (e) {}
+  }
 
   // wrap the original closePopup so closing a window also stops its media
   const originalClose = window.closePopup;
@@ -1083,6 +1102,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sc = win.querySelector('iframe:not(.yt-facade iframe)');
     if (sc) sc.src = sc.src;                                   // reload SoundCloud to stop it
     if (targetId === 'popup-cd' && window.krisCD) window.krisCD.pause();
+    if (targetId === 'popup-music') musicHash(false);
   };
 
   document.querySelectorAll('[data-open]').forEach(function (a) {
@@ -1216,7 +1236,6 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     const artists = Array.from(new Set(tracks.map(function (t) { return t.artist || 'Toshin'; })));
     artists.forEach(function (a) { artistSel.appendChild(opt(a, a.toUpperCase())); });
-    artistSel.disabled = artists.length < 2;
     showTracksFor(artists[0]);
     load(0, false);
 
@@ -1312,7 +1331,35 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
     $('nb-min').addEventListener('click', function () { window.minimizePopup('popup-music'); });
+    $('nb-count').textContent = tracks.length + ' object(s)';
+
+    /* resize from the bottom-right grip */
+    const mw = $('popup-music'), grip = $('nb-grip');
+    grip.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      const r = mw.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+      grip.setPointerCapture(e.pointerId);
+      function move(ev) {
+        const w = Math.max(340, Math.min(r.width + ev.clientX - sx, window.innerWidth - r.left));
+        const hh = Math.max(240, Math.min(r.height + ev.clientY - sy, window.innerHeight - 40 - r.top));
+        mw.style.width = w + 'px'; mw.style.height = hh + 'px';
+      }
+      function up() { grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up); }
+      grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+    });
   }
+
+  /* opening a link ending in #music shows just the archive */
+  function openFromHash() {
+    if (location.hash !== '#music') return;
+    ['popup-video-left', 'popup-video', 'popup-cd'].forEach(function (wid) {
+      const w = $(wid); if (!w) return;
+      w.classList.add('hidden'); w.setAttribute('data-unplaced', '');
+    });
+    window.openPopup('popup-music');
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 
   /* ── Internet Explorer window: tabs ── */
   const ieWin = $('popup-ie');
