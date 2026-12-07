@@ -36,15 +36,12 @@
 
 /* Backgrounds */
 .kris-bg {
-    background-image: url('assets/img/bg-main.jpg');
-    background-color: #53a7dd;
+    background-image: url('assets/img/bg-main.png'), url('https://i.ibb.co/hyPLLVN/gdfgdfgbkjkbjk.png');
     background-repeat: repeat;
-    background-size: 669px 545px;
 }
 
 .space-bg {
-    background-image: url('assets/img/bg-space.jpg');
-    background-color: #05060f;
+    background-image: url('assets/img/bg-space.jpg'), url('https://i.ibb.co/Z1m2YXJ/lh.jpg');
     background-repeat: repeat;
 }
 
