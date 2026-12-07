@@ -36,9 +36,12 @@
 
 /* Backgrounds */
 .kris-bg {
-    background-image: url('assets/img/bg-main.png');
+    background-image: url('assets/img/bg-main.jpg');
     background-color: #53a7dd;
-    background-repeat: repeat;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center bottom;
+    background-attachment: fixed;
 }
 
 .space-bg {
