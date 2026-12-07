@@ -36,7 +36,8 @@
 
 /* Backgrounds */
 .kris-bg {
-    background-image: url('assets/img/bg-main.png'), url('https://i.ibb.co/hyPLLVN/gdfgdfgbkjkbjk.png');
+    background-image: url('assets/img/bg-main.png');
+    background-color: #53a7dd;
     background-repeat: repeat;
 }
 
