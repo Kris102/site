@@ -4,8 +4,6 @@
   var REMOTE = {
   "assets/img/boot-cat.png": "https://res.cloudinary.com/dw1jjbbe3/image/upload/v1752665861/dfe97e9ab1df9b450ae92d750ac53dc7-removebg-preview_1_zxcvzv.png",
   "assets/img/logo.png": "https://i.ibb.co/drs8JSR/vbcvbcvbcb-1.png",
-  "assets/img/bg-main.png": "https://i.ibb.co/hyPLLVN/gdfgdfgbkjkbjk.png",
-  "assets/img/bg-space.jpg": "https://i.ibb.co/Z1m2YXJ/lh.jpg",
   "assets/img/portfolio/klb4ub33pm9pmcstmdsk.jpg": "https://res.cloudinary.com/dw1jjbbe3/image/upload/v1713201415/klb4ub33pm9pmcstmdsk.jpg",
   "assets/img/portfolio/yroaxx8pzgmrryuxbfef.gif": "https://res.cloudinary.com/dw1jjbbe3/image/upload/v1713191857/yroaxx8pzgmrryuxbfef.gif",
   "assets/img/portfolio/f4bq3qomtdehbyd2gcfu.png": "https://res.cloudinary.com/dw1jjbbe3/image/upload/v1713199535/f4bq3qomtdehbyd2gcfu.png",
